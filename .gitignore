@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+desktop/server.mjs
+desktop/release/
+desktop/package-lock.json

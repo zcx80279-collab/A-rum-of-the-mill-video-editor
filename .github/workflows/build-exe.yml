@@ -1,0 +1,51 @@
+name: Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install web app
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install desktop tools
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build exe
+        working-directory: desktop
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Check that the app starts
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem release/win-unpacked/*.exe | Select-Object -First 1
+          $run = Start-Process $exe.FullName -ArgumentList '--smoke-test' -PassThru
+          if (-not $run.WaitForExit(90000)) { $run.Kill(); throw 'App did not finish starting' }
+          if ($run.ExitCode -ne 0) { throw "App failed to start (exit $($run.ExitCode))" }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MediaStudio-windows-exe
+          path: desktop/release/*.exe
+          if-no-files-found: error

@@ -1,0 +1,24 @@
+{
+  "name": "media-studio-desktop",
+  "productName": "나의 미디어 작업실",
+  "version": "1.0.0",
+  "description": "나의 미디어 작업실 Windows 앱",
+  "author": "zcx80279-collab",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "bundle": "node build.mjs",
+    "dist": "node build.mjs && electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.zcx80279.mediastudio",
+    "directories": { "output": "release" },
+    "files": ["main.cjs", "server.mjs", "dist/**", "package.json"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "MediaStudio-${version}-portable.exe" }
+  }
+}
