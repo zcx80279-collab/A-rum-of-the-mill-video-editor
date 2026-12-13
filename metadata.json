@@ -1,0 +1,6 @@
+{
+  "name": "봉상 · 류우녕 캘리그라피 아트 스튜디오 (奉上 · 摩登兄弟刘宇宁 Calligraphy Studio)",
+  "description": "奉上(봉상) 및 摩登兄弟刘宇宁(모던브라더스 류우녕)을 가독성 높은 전통 서예, 금박 흑지, 족자, 모던 콘서트 포스터 등 고품격 캘리그라피로 감상하고 커스텀·다운로드할 수 있는 캘리그라피 갤러리 & 아트 스튜디오입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
