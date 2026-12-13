@@ -1,4 +1,4 @@
-import { AudioEqPreset, AudioTrack } from '../types/video';
+import { AudioEqPreset, AudioTrack } from './types/video';
 
 interface AudioTrackNode {
   trackId: string;

@@ -1,4 +1,4 @@
-import { CalligraphyConfig } from '../types/calligraphy';
+import { CalligraphyConfig } from './types/calligraphy';
 
 /**
  * Helper to load an HTMLImageElement from a data URL
@@ -395,7 +395,7 @@ export async function exportCalligraphyToCanvas(
       const startY = -totalTextHeight / 2;
 
       ctx.font = `bold ${fontSize}px ${fontFam}`;
-      chars.forEach((c, idx) => {
+      chars.forEach((c: string, idx: number) => {
         ctx.fillText(c, 0, startY + idx * stepY);
       });
     } else {
@@ -409,7 +409,7 @@ export async function exportCalligraphyToCanvas(
         const stepX = fontSize + spacingPx * 0.6;
         const totalW = (charLen - 1) * stepX;
         const startX = -totalW / 2;
-        chars.forEach((c, idx) => {
+        chars.forEach((c: string, idx: number) => {
           ctx.fillText(c, startX + idx * stepX, 0);
         });
       } else {

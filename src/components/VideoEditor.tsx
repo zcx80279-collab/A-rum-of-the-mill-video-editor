@@ -214,7 +214,7 @@ const DEFAULT_VIDEO_CONFIG: VideoStudioConfig = {
   markers: [],
   cutscenes: [],
   stitchMode: false,
-  showCalligraphy: true,
+  showCalligraphy: false,
   calligraphyScale: 1.0,
   calligraphyOffsetX: 0,
   calligraphyOffsetY: 0,
@@ -3328,36 +3328,36 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
           <button
             type="button"
             onClick={() => toggleAccordion('trim')}
-            className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left transition-colors bg-stone-900 hover:bg-stone-850"
+            className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left transition-colors bg-stone-900 hover:bg-stone-850"
           >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
                 isAccordionOpen('trim')
                   ? 'bg-amber-500 text-stone-950 font-black shadow-md'
                   : 'bg-stone-800 text-amber-400 border border-stone-700'
               }`}>
-                <Scissors className="w-5 h-5" />
+                <Scissors className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div className="flex flex-col gap-0.5 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm sm:text-base font-extrabold text-stone-100">
+              <div className="flex flex-col gap-1 min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <span className="text-xs sm:text-base font-extrabold text-stone-100">
                     2. 동영상 정밀 구간 자르기 & 컷신 이어붙이기
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-mono font-bold border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] sm:text-[11px] font-mono font-bold border border-amber-500/30">
                     선택 구간: {trimDuration.toFixed(2)}초
                   </span>
                   {cutscenes.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-mono font-bold border border-sky-500/30">
+                    <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] sm:text-[11px] font-mono font-bold border border-sky-500/30">
                       컷신 {cutscenes.length}개 ({totalStitchDuration.toFixed(1)}초)
                     </span>
                   )}
                   {videoConfig.markers.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-mono font-bold border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-mono font-bold border border-emerald-500/30">
                       마커 {videoConfig.markers.length}개
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-stone-400 line-clamp-1">
+                <p className="text-[11px] sm:text-xs text-stone-400 line-clamp-1">
                   타임라인 필름스트립과 양옆 네모 핸들로 구간을 자르고 마커를 찍거나 여러 컷신을 이어붙입니다.
                 </p>
               </div>
