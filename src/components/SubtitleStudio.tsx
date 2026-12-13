@@ -361,7 +361,7 @@ export const SubtitleStudio: React.FC<SubtitleStudioProps> = ({ onBackToMain, is
           ...prev,
           cues: data.subtitles,
         }));
-        showToast(`🎉 총 ${data.subtitles.length}개의 3개 국어 자막이 자동 생성되었습니다!`);
+        showToast(`총 ${data.subtitles.length}개의 3개 국어 자막이 자동 생성되었습니다!`);
       } else {
         showToast('자막 생성 결과를 가져오지 못했습니다. 샘플 자막으로 유지합니다.');
       }
@@ -449,7 +449,7 @@ export const SubtitleStudio: React.FC<SubtitleStudioProps> = ({ onBackToMain, is
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast('🎉 자막 합성 영상 다운로드가 완료되었습니다!');
+        showToast('자막 합성 영상 다운로드가 완료되었습니다!');
       };
 
       recorder.start();
@@ -504,11 +504,11 @@ export const SubtitleStudio: React.FC<SubtitleStudioProps> = ({ onBackToMain, is
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('📄 SRT 자막 파일이 다운로드되었습니다!');
+    showToast('SRT 자막 파일이 다운로드되었습니다!');
   };
 
   return (
-    <div className="flex flex-col gap-5 text-stone-200">
+    <div className="subtitle-studio flex flex-col gap-5 text-stone-200">
       {/* Hidden file input */}
       <input
         ref={fileInputRef}
@@ -594,7 +594,7 @@ export const SubtitleStudio: React.FC<SubtitleStudioProps> = ({ onBackToMain, is
             className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-stone-950 font-bold rounded-xl text-xs sm:text-sm shadow-md transition-all disabled:opacity-50 min-h-[40px]"
           >
             <Sparkles className="w-4 h-4 shrink-0" />
-            <span>{isGenerating ? 'AI 자막 분석 중...' : '🪄 AI 3개국어 자막 자동 생성'}</span>
+            <span>{isGenerating ? 'AI 자막 분석 중...' : 'AI 3개국어 자막 자동 생성'}</span>
           </button>
         </div>
       </div>
@@ -602,7 +602,7 @@ export const SubtitleStudio: React.FC<SubtitleStudioProps> = ({ onBackToMain, is
       {/* MAIN WORKSPACE GRID: Monitor (Left) & Controls (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT: Video Monitor & Real-time Subtitle Display (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col gap-3">
+        <div className="subtitle-monitor lg:col-span-7 flex flex-col gap-3">
           {/* Top Bar for Monitor */}
           <div className="flex items-center justify-between bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs">
             <div className="flex items-center gap-2">

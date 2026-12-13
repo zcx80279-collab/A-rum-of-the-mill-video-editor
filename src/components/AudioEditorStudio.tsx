@@ -452,7 +452,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
   useEffect(() => { if (!isActive) stopPlayback(); }, [isActive]);
 
   return (
-    <div className="w-full bg-stone-900/90 border border-stone-800 rounded-2xl p-5 sm:p-7 backdrop-blur-md space-y-6 shadow-2xl">
+    <div className="w-full audio-studio bg-stone-900/90 border border-stone-800 rounded-2xl p-5 sm:p-7 backdrop-blur-md space-y-6 shadow-2xl">
       {/* Hidden file input */}
       <input
         ref={fileInputRef}
@@ -463,7 +463,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
       />
 
       {/* TOP HEADER & NOTICE */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-4">
+      <div className="audio-head flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
             <Music className="w-5 h-5" />
@@ -501,14 +501,14 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
       </div>
 
       {actionNotice && (
-        <div className="p-3 bg-amber-500/15 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-2 animate-in fade-in">
+        <div className="audio-note p-3 bg-amber-500/15 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-2 animate-in fade-in">
           <Info className="w-4 h-4 shrink-0" />
           <span>{actionNotice}</span>
         </div>
       )}
 
       {/* TRACK INFO & PLAYBACK CONTROLS */}
-      <div className="p-4 rounded-xl bg-stone-950/80 border border-stone-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="audio-track p-4 rounded-xl bg-stone-950/80 border border-stone-800 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <button
             onClick={togglePlay}
@@ -573,7 +573,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
       {/* ============================================================== */}
       {/* TIMELINE WITH DUAL-HANDLE RANGE BAR & PLAYHEAD */}
       {/* ============================================================== */}
-      <div className="space-y-3">
+      <div className="audio-timeline space-y-3">
         <div className="flex items-center justify-between text-xs text-stone-400">
           <span className="font-semibold text-stone-300 flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-amber-400" />
@@ -671,7 +671,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
       {/* ============================================================== */}
       {/* 4 CORE EDITING ACTION BUTTONS (As explicitly requested!) */}
       {/* ============================================================== */}
-      <div className="p-4 rounded-xl bg-stone-950 border border-stone-800 space-y-3">
+      <div className="audio-actions p-4 rounded-xl bg-stone-950 border border-stone-800 space-y-3">
         <span className="text-xs font-bold text-stone-200 block">오디오 편집 작업 실행</span>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -681,7 +681,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
             className="flex items-center justify-center gap-2 p-3 rounded-xl bg-stone-900 hover:bg-amber-500 hover:text-stone-950 border border-amber-500/40 text-amber-300 text-xs font-bold transition-all shadow-sm group"
           >
             <BookmarkPlus className="w-4 h-4 group-hover:scale-110 transition-transform" />
-            <span>✂️ 자르기 후 보관함 저장</span>
+            <span>자르기 후 보관함 저장</span>
           </button>
 
           {/* Action 2: 선택한 부분 빼고 삭제 (Keep Selection) */}
@@ -707,7 +707,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
       {/* ============================================================== */}
       {/* STORED CLIPS VAULT (최대 3개 보관 & 선택해 이어붙이기) */}
       {/* ============================================================== */}
-      <div className="p-5 rounded-xl bg-stone-950/90 border border-stone-800 space-y-4">
+      <div className="audio-vault p-5 rounded-xl bg-stone-950/90 border border-stone-800 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800/80 pb-3">
           <div>
             <h3 className="text-sm font-bold text-stone-100 flex items-center gap-2">
@@ -728,7 +728,7 @@ export const AudioEditorStudio: React.FC<AudioEditorStudioProps> = ({
             className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-40 disabled:pointer-events-none text-stone-950 rounded-xl text-xs font-black shadow-md transition-all active:scale-95"
           >
             <Combine className="w-4 h-4" />
-            <span>🔗 선택한 음악 이어붙이기 ({selectedClipIds.length}개)</span>
+            <span>선택한 음악 이어붙이기 ({selectedClipIds.length}개)</span>
           </button>
         </div>
 

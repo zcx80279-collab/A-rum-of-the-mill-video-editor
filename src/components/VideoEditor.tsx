@@ -568,7 +568,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
           trimStart: 0,
           trimEnd: dur,
         });
-        showToast(`🖼️ ${layerIdx + 1}번에 이미지 '${file.name}' 업로드 완료!`);
+        showToast(`${layerIdx + 1}번에 이미지 '${file.name}' 업로드 완료!`);
       };
       img.src = url;
     } else {
@@ -612,7 +612,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
             setIsLoadingThumbnails(false);
           }
         }
-        showToast(`🎬 ${layerIdx + 1}번에 동영상 '${file.name}' (${dur.toFixed(1)}초) 불러오기 완료!`);
+        showToast(`${layerIdx + 1}번에 동영상 '${file.name}' (${dur.toFixed(1)}초) 불러오기 완료!`);
       };
     }
   };
@@ -937,7 +937,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
         endTime: Math.min(dur, Math.max(1, videoConfig.trimEnd - videoConfig.trimStart)),
       });
       setIsPlaying(false);
-      showToast(`🎵 트랙 ${targetIdx + 1}에 "${file.name}" (${dur.toFixed(1)}초) 등록 완료!`);
+      showToast(`트랙 ${targetIdx + 1}에 "${file.name}" (${dur.toFixed(1)}초) 등록 완료!`);
     };
   };
 
@@ -950,7 +950,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       '모던 리듬 비트 (팝 드럼)',
       '시네마틱 앰비언스 (현악 패드)',
     ];
-    showToast(`🎵 ${sampleNames[trackIndex]} 생성 중...`);
+    showToast(`${sampleNames[trackIndex]} 생성 중...`);
     try {
       const { url, duration } = await createSampleAudioTrack(type, 15);
       updateAudioTrack(trackIndex, {
@@ -960,7 +960,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
         startTime: 0,
         endTime: Math.min(duration, Math.max(1, videoConfig.trimEnd - videoConfig.trimStart)),
       });
-      showToast(`✨ ${sampleNames[trackIndex]}가 트랙 ${trackIndex + 1}에 로드되었습니다!`);
+      showToast(`${sampleNames[trackIndex]}가 트랙 ${trackIndex + 1}에 로드되었습니다!`);
     } catch (e) {
       console.error(e);
       showToast('샘플 음악 생성 실패');
@@ -1237,7 +1237,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       trimEnd: splitPoint,
     }));
     setCurrentTime(0);
-    showToast(`✂️ ${splitPoint.toFixed(2)}초 지점으로 영상이 잘렸습니다!`);
+    showToast(`${splitPoint.toFixed(2)}초 지점으로 영상이 잘렸습니다!`);
   };
 
   // 2. "앞부분 지우기" (현재 위치 이전 부분을 버리고 현재를 시작점으로)
@@ -1245,7 +1245,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
     const cur = Math.round(currentAbsTime * 100) / 100;
     if (cur < videoConfig.trimEnd - 0.1) {
       handleTrimStartNumericChange(cur);
-      showToast(`◀ 앞부분을 지우고 ${cur.toFixed(2)}초를 새로운 시작점으로 지정했습니다`);
+      showToast(`앞부분을 지우고 ${cur.toFixed(2)}초를 새로운 시작점으로 지정했습니다`);
     }
   };
 
@@ -1254,14 +1254,14 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
     const cur = Math.round(currentAbsTime * 100) / 100;
     if (cur > videoConfig.trimStart + 0.1) {
       handleTrimEndNumericChange(cur);
-      showToast(`뒷부분을 지우고 ${cur.toFixed(2)}초를 새로운 종료점으로 지정했습니다 ▶`);
+      showToast(`뒷부분을 지우고 ${cur.toFixed(2)}초를 새로운 종료점으로 지정했습니다`);
     }
   };
 
   // 4. "작업 완료" (현재 자른 구간 확정 및 시작 지점으로 이동)
   const handleConfirmTrimSelection = () => {
     handleSeek(0);
-    showToast(`💾 자른 구간 (${videoConfig.trimStart.toFixed(2)}초 ~ ${videoConfig.trimEnd.toFixed(2)}초, 길이: ${trimDuration.toFixed(2)}초) 작업이 완료되었습니다!`);
+    showToast(`자른 구간 (${videoConfig.trimStart.toFixed(2)}초 ~ ${videoConfig.trimEnd.toFixed(2)}초, 길이: ${trimDuration.toFixed(2)}초) 작업이 완료되었습니다!`);
   };
 
   // Layer Timeline Bar Dual-Handle Pointer Drag ("3개 동영상 레이어 개별 구간 편집")
@@ -1453,7 +1453,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       return updated;
     });
 
-    showToast(`💾 완성 작품이 보관함에 저장되었습니다! (${Math.min(5, savedCreations.length + 1)}/5개)`);
+    showToast(`완성 작품이 보관함에 저장되었습니다! (${Math.min(5, savedCreations.length + 1)}/5개)`);
   };
 
   // 보관함에서 작품 다시 편집창으로 불러오기
@@ -1467,7 +1467,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       videoRef.current.src = item.videoUrl;
     }
     handleSeek(0);
-    showToast(`📂 [${item.title}] 작품을 편집창으로 불러왔습니다!`);
+    showToast(`[${item.title}] 작품을 편집창으로 불러왔습니다!`);
   };
 
   // 보관함 작품 삭제
@@ -1500,7 +1500,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
   // 보관함 작품 바로 내보내기 및 다운로드
   const handleDownloadSavedCreation = async (item: SavedCreation) => {
     handleLoadSavedCreation(item);
-    showToast(`🎬 [${item.title}] 저장을 시작합니다...`);
+    showToast(`[${item.title}] 저장을 시작합니다...`);
     setTimeout(() => {
       handleExport();
     }, 300);
@@ -1521,7 +1521,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       markers: [...prev.markers, newMarker],
     }));
 
-    showToast(`🚩 ${currentFrameNumber}번 프레임(${currentAbsTime.toFixed(2)}초)에 마커를 등록했습니다`);
+    showToast(`${currentFrameNumber}번 프레임(${currentAbsTime.toFixed(2)}초)에 마커를 등록했습니다`);
   };
 
   // Export video
@@ -1559,7 +1559,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('🎉 동영상 내보내기가 완료되어 다운로드되었습니다!');
+      showToast('동영상 내보내기가 완료되어 다운로드되었습니다!');
     } catch (err) {
       console.error('Video export error', err);
       showToast('동영상 내보내기 중 문제가 발생했습니다');
@@ -1582,7 +1582,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
   const curThumb = getClosestThumbnail(currentAbsTime);
 
   return (
-    <div className="flex flex-col gap-6 text-stone-200 pb-20 select-none">
+    <div className="video-studio flex flex-col gap-6 text-stone-200 pb-20 select-none">
       {/* Hidden file inputs */}
       <input
         ref={videoInputRef}
@@ -1668,7 +1668,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 setVideoConfig((prev) => ({ ...prev, stitchMode: !prev.stitchMode }));
                 showToast(
                   !videoConfig.stitchMode
-                    ? `🎬 컷신 이어붙이기 재생이 켜졌습니다 (총 ${cutscenes.length}개 컷신)`
+                    ? `컷신 이어붙이기 재생이 켜졌습니다 (총 ${cutscenes.length}개 컷신)`
                     : '단일 구간 편집으로 돌아왔습니다'
                 );
               }}
@@ -1679,7 +1679,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
               }`}
             >
               <Layers className="w-4 h-4" />
-              <span>{isStitchMode ? '🎬 컷신 이어붙임 재생 중' : '컷신 이어붙여 재생하기'}</span>
+              <span>{isStitchMode ? '컷신 이어붙임 재생 중' : '컷신 이어붙여 재생하기'}</span>
               <span className="text-xs px-2 py-0.5 rounded-full bg-black/30 font-mono">
                 {cutscenes.length}개 ({totalStitchDuration.toFixed(1)}초)
               </span>
@@ -1722,15 +1722,15 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
               {isExporting
                 ? `영상 저장 중 (${exportProgress}%)`
                 : isStitchMode
-                ? `🎬 이어붙인 완성본 저장 (${totalStitchDuration.toFixed(1)}초)`
-                : '🎬 영상 저장하기'}
+                ? `이어붙인 완성본 저장 (${totalStitchDuration.toFixed(1)}초)`
+                : '영상 저장하기'}
             </span>
           </button>
         </div>
       </div>
 
       {/* SECTION 1 (TOP): 큼직한 비디오 모니터 화면 */}
-      <div className="flex flex-col items-center gap-3 w-full max-w-4xl mx-auto">
+      <div className="video-monitor flex flex-col items-center gap-3 w-full max-w-4xl mx-auto">
         {/* Aspect Ratio Toolbar */}
         <div className="flex items-center justify-between w-full bg-stone-900 border border-stone-800 rounded-xl px-4 py-2 text-xs">
           <span className="text-stone-400 font-semibold">화면 비율 선택:</span>
@@ -1880,7 +1880,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                   e.stopPropagation();
                   const nextLock = activeVideoLayer.lockAspectRatio === false ? true : false;
                   updateVideoLayer(activeVideoTrackIndex, { lockAspectRatio: nextLock });
-                  showToast(nextLock ? '🔒 원본 비율 유지 모드로 전환' : '🔓 가로/세로 자유 변형 모드로 전환');
+                  showToast(nextLock ? '원본 비율 유지 모드로 전환' : '가로/세로 자유 변형 모드로 전환');
                 }}
                 className={`ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 border transition-all ${
                   activeVideoLayer.lockAspectRatio !== false
@@ -2069,8 +2069,8 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                   setIsTransformActive(nextState);
                   showToast(
                     nextState
-                      ? '📐 위치 및 크기 조절 기능이 켜졌습니다 (화면 바운딩 박스 & 하단 조절바 활성화)'
-                      : '📐 조절 기능이 닫혔습니다 (클린 화면)'
+                      ? '위치 및 크기 조절 기능이 켜졌습니다 (화면 바운딩 박스 & 하단 조절바 활성화)'
+                      : '조절 기능이 닫혔습니다 (클린 화면)'
                   );
                 }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md active:scale-95 border min-h-[40px] ${
@@ -2135,7 +2135,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                     onClick={() => {
                       const nextLock = activeVideoLayer.lockAspectRatio === false ? true : false;
                       updateVideoLayer(activeVideoTrackIndex, { lockAspectRatio: nextLock });
-                      showToast(nextLock ? '🔒 원본 비율 유지 모드로 전환' : '🔓 가로/세로 자유 변형 모드로 전환');
+                      showToast(nextLock ? '원본 비율 유지 모드로 전환' : '가로/세로 자유 변형 모드로 전환');
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all border ${
                       activeVideoLayer.lockAspectRatio !== false
@@ -2146,12 +2146,12 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                     {activeVideoLayer.lockAspectRatio !== false ? (
                       <>
                         <Lock className="w-3.5 h-3.5 text-amber-400" />
-                        <span>비율 고정 🔒</span>
+                        <span>비율 고정</span>
                       </>
                     ) : (
                       <>
                         <Unlock className="w-3.5 h-3.5 text-sky-400" />
-                        <span>자유 변형 🔓</span>
+                        <span>자유 변형</span>
                       </>
                     )}
                   </button>
@@ -2175,7 +2175,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                     title="정중앙 및 원본 크기 초기화"
                   >
                     <RefreshCw className="w-3.5 h-3.5 text-amber-400" />
-                    <span>🎯 정중앙 초기화</span>
+                    <span>정중앙 초기화</span>
                   </button>
                 </div>
               </div>
@@ -2468,7 +2468,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
       {/* ========================================================================================= */}
       {/* SECTION 2 (ACCORDION SUITE): 직관적인 아코디언 편집 스튜디오 */}
       {/* ========================================================================================= */}
-      <div className="flex flex-col gap-4 w-full">
+      <div className="video-tools flex flex-col gap-4 w-full">
         {/* Accordion Master Bar: Quick Jump, Status & Expand/Collapse All */}
         <div className="bg-stone-900/95 border border-stone-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl backdrop-blur-sm">
           <div className="flex items-center gap-3">
@@ -2825,7 +2825,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                           <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
                             layer.mediaType === 'image' ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'
                           }`}>
-                            {layer.mediaType === 'image' ? '🖼️ 이미지' : '🎬 비디오'}
+                            {layer.mediaType === 'image' ? '이미지' : '비디오'}
                           </span>
                           <span className="text-xs font-bold text-stone-200 truncate">
                             {layer.videoFileName || `${idx + 1}번 미디어`}
@@ -2887,7 +2887,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                         activeVideoLayer.mediaType === 'image' ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                       }`}>
-                        {activeVideoLayer.mediaType === 'image' ? '🖼️ 이미지' : '🎬 비디오'}
+                        {activeVideoLayer.mediaType === 'image' ? '이미지' : '비디오'}
                       </span>
                     </div>
                     <p className="text-[11px] text-stone-400">
@@ -3729,7 +3729,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                       className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-bold transition-all shadow-sm"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                      <span>✨ 샘플 음악 생성</span>
+                      <span>샘플 음악 생성</span>
                     </button>
 
                     {activeTrack.url && (
@@ -4022,7 +4022,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                         onClick={() => handleLoadSampleMusic(activeTrackIndex)}
                         className="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-bold transition-colors"
                       >
-                        ✨ 샘플 음악 생성
+                        샘플 음악 생성
                       </button>
                     </div>
                   </div>
@@ -4052,7 +4052,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 title="현재 재생 위치를 기준으로 영상 뒷부분을 잘라냅니다"
               >
                 <Scissors className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                <span>✂️ 자르기</span>
+                <span>자르기</span>
               </button>
 
               {/* 앞부분 지우기 */}
@@ -4062,7 +4062,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 title="현재 위치 이전 구간을 삭제하고 현재를 시작점으로 지정"
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                <span>◀ 앞부분 지우기</span>
+                <span>앞부분 지우기</span>
               </button>
 
               {/* 뒷부분 지우기 */}
@@ -4071,7 +4071,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 className="flex items-center justify-center gap-2 px-3.5 py-3.5 bg-stone-800 hover:bg-stone-700 active:scale-95 text-rose-300 border-2 border-rose-500/50 font-extrabold rounded-2xl shadow-md transition-all text-xs sm:text-sm min-h-[50px]"
                 title="현재 위치 이후 구간을 삭제하고 현재를 종료점으로 지정"
               >
-                <span>뒷부분 지우기 ▶</span>
+                <span>뒷부분 지우기</span>
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
 
@@ -4082,7 +4082,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 title="현재 자른 구간을 확정하고 처음으로 이동"
               >
                 <BookmarkCheck className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                <span>💾 작업 완료</span>
+                <span>작업 완료</span>
               </button>
 
               {/* 완성 작품 보관함에 저장 (최대 5개) */}
@@ -4092,7 +4092,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
                 title="현재 자른 완성 구간을 하단 보관함(최대 5개)에 보관합니다"
               >
                 <Archive className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                <span>📥 작품 보관 ({savedCreations.length}/5)</span>
+                <span>작품 보관 ({savedCreations.length}/5)</span>
               </button>
             </div>
           </div>
@@ -4524,7 +4524,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({ config, isActive = tru
             className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-stone-950 font-black rounded-xl text-xs sm:text-sm shadow-md transition-all disabled:opacity-40 min-h-[42px]"
           >
             <Archive className="w-4 h-4 shrink-0" />
-            <span>📥 현재 구간을 작품으로 보관하기</span>
+            <span>현재 구간을 작품으로 보관하기</span>
           </button>
         </div>
 

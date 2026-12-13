@@ -140,7 +140,7 @@ export default function App() {
   const hasPhotoContent = Boolean(config.bgImage || config.imageLayers?.length || config.hasCalligraphy || config.drawingStrokes?.length);
   const current = WORKSPACES.find(w => w.id === mode);
   return (
-    <div className={`easy-studio ${largeText ? 'large-text' : ''}`}>
+    <div className={`easy-studio mode-${mode} ${largeText ? 'large-text' : ''}`}>
       <a className="skip-link" href="#workspace-main">작업 화면으로 바로 가기</a>
       <TopNav mode={mode} onSelectMode={selectMode} largeText={largeText} onToggleText={() => setLargeText(v => !v)} />
       <main id="workspace-main" className={`workspace-main ${mode === 'home' ? 'home-main' : ''}`}>
@@ -151,12 +151,12 @@ export default function App() {
           <div className="workspace-cards">{WORKSPACES.map(({id, title, description, icon: Icon, detail, number}) =>
             <button className={`workspace-card card-${id}`} key={id} onClick={() => selectMode(id)}>
               <div className="card-top"><span className="workspace-icon"><Icon aria-hidden="true" /></span><span className="card-number">{number}</span></div>
-              <h2>{title}</h2><p>{description}</p><div className="card-bottom"><span>{detail}</span><ArrowRight aria-hidden="true" /></div>
+              <span className="card-art" aria-hidden="true" /><h2>{title}</h2><p>{description}</p><div className="card-bottom"><span>{detail}</span><ArrowRight aria-hidden="true" /></div>
             </button>)}</div>
           <div className="home-guidance"><Check aria-hidden="true" /><span>파일 불러오기 → 원하는 대로 편집 → 내 기기에 저장</span></div>
           <p className="home-footnote">자동 자막의 AI 기능은 API 키가 필요하며 사용 요금이 발생할 수 있어요.</p>
         </section> : <div className="workspace-heading">
-          <div><span className="section-eyebrow">나의 미디어 작업실</span><h1 ref={titleRef} tabIndex={-1}>{current?.title}</h1><p>{current?.description}</p></div>
+          <span className="heading-icon" aria-hidden="true">{current && <current.icon />}</span><div className="heading-text"><span className="section-eyebrow">나의 미디어 작업실</span><h1 ref={titleRef} tabIndex={-1}>{current?.title}</h1><p>{current?.description}</p></div>
           <ol className="workflow-steps" aria-label="작업 순서"><li><span>1</span> 불러오기</li><li><span>2</span> 편집하기</li><li><span>3</span> 저장하기</li></ol>
         </div>}
         {visited.includes('photo') && <section hidden={mode !== 'photo'} aria-label="사진 편집 작업실">

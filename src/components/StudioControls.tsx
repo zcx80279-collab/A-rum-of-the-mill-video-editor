@@ -294,6 +294,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({ config, onChange
                 : 'bg-stone-950/70 text-stone-400 hover:text-stone-200 hover:bg-stone-800 border border-stone-800/80'
             }`}
           >
+            <tab.icon aria-hidden="true" />
             <span>{tab.label}</span>
             {tab.badge && (
               <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-stone-950 text-amber-300 font-black">
@@ -548,7 +549,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({ config, onChange
             {[
               {
                 id: 'original',
-                label: '🖼️ 원본 크기',
+                label: '원본 크기',
                 sub: `${config.canvasOriginalWidth || 1920}×${config.canvasOriginalHeight || 1080}`,
               },
               { id: '1:1', label: '1:1 정사각형', sub: '1080 × 1080' },
@@ -692,7 +693,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({ config, onChange
               }`}
             >
               <Edit3 className="w-4 h-4" />
-              <span>🖌️ 브러시(펜) 모드</span>
+              <span>브러시(펜) 모드</span>
             </button>
 
             <button
@@ -704,7 +705,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({ config, onChange
               }`}
             >
               <Eraser className="w-4 h-4" />
-              <span>🧽 지우개 모드</span>
+              <span>지우개 모드</span>
             </button>
           </div>
 
@@ -956,7 +957,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({ config, onChange
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black text-sm shadow-lg transition-transform active:scale-95"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>✍️ 캘리그라피 텍스트 생성하기</span>
+                <span>캘리그라피 텍스트 생성하기</span>
               </button>
             </div>
           ) : (
